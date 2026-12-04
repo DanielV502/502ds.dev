@@ -6,6 +6,7 @@
 <title>Meridiem — Terms of Use</title>
 <meta name="description" content="Meridiem — Terms of Use — 502 Design Studio">
 
+<link rel="alternate" hreflang="en" href="https://502ds.dev/meridiem/terms/"><link rel="alternate" hreflang="es" href="https://502ds.dev/meridiem/es/terms/"><link rel="alternate" hreflang="th" href="https://502ds.dev/meridiem/th/terms/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
 <style>
 :root{--bg:#F4FCFE;--card:#FFFFFF;--ink:#1A1A2E;--muted:#5F5F71;--faint:#71718A;--soft:#E1F6F8;--line:#D5ECEF;
@@ -78,6 +79,11 @@ border-radius:12px;padding:9px 16px;box-shadow:var(--press)}
 footer .wrap{padding-block:24px 40px;border-top:1px solid var(--line);color:var(--faint);font-size:14px;display:flex;
 flex-wrap:wrap;gap:10px 22px}
 footer a{color:var(--muted)}
+.langs{display:flex;gap:6px;justify-content:flex-end;margin:-6px 0 4px;font-size:14px}
+.langs a{color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.langs a[aria-current]{background:var(--accent);border-color:var(--accent);color:var(--card)}
+html[lang="th"] body{font-family:"Rubik","Noto Sans Thai",system-ui,sans-serif;line-height:1.8}
+html[lang="th"] h1,html[lang="th"] h2,html[lang="th"] h3{letter-spacing:0}
 </style>
 </head>
 <body>
@@ -87,8 +93,8 @@ footer a{color:var(--muted)}
 <div class="ground" role="group" aria-label="Page ground"><button id="g-day" type="button" aria-pressed="true">Day</button><button id="g-night" type="button" aria-pressed="false">Night</button></div>
 </div></header>
 <main><div class="wrap">
-<article class="doc"><h1>Meridiem — Terms of Use</h1>
-<p><strong>Last updated:</strong> November 20, 2026</p>
+<article class="doc"><nav class="langs" aria-label="Language"><a href="/meridiem/terms/" hreflang="en" lang="en" aria-current="true">EN</a><a href="/meridiem/es/terms/" hreflang="es" lang="es">ES</a><a href="/meridiem/th/terms/" hreflang="th" lang="th">TH</a></nav><h1>Meridiem — Terms of Use</h1>
+<p><strong>Last updated:</strong> December 4, 2026</p>
 <ol>
 <li><strong>The license.</strong> Meridiem is licensed to you under Apple's Standard End User License Agreement, together with
    these terms. If they differ, these terms apply to Meridiem.</li>
@@ -101,14 +107,14 @@ footer a{color:var(--muted)}
    matters.</li>
 <li><strong>Estimates.</strong> Sleep stages, heart rate variability and camera-based pulse are estimates from consumer sensors.
    They can be wrong.</li>
-<li>
-<p><strong>Price.</strong> Meridiem is free in its first version. If paid features are added, their price and terms are shown
-   before any purchase, and this page is updated first.</p>
-</li>
-<li>
-<p><strong>Your data.</strong> See the Privacy Policy: Meridiem works on your devices, keeps no account and no analytics, and
-   sends nothing from Health anywhere. The optional connection to syncThesis.IO is described there.</p>
-</li>
+<li><strong>Meridiem Advanced.</strong> Meridiem is free with Apple Health and your last 30 nights. Meridiem Advanced, an optional
+   auto-renewable subscription, monthly or yearly, adds your whole history and recommendations from your own nights.
+   Its price and its free trial are shown before you buy. Payment is charged to your Apple Account when you confirm the
+   purchase. The subscription renews automatically unless it is cancelled at least 24 hours before the end of the
+   current period, and the renewal is charged within the 24 hours before that end. You can manage or cancel it in
+   your App Store account settings. Any unused part of a free trial ends when you subscribe.</li>
+<li><strong>Your data.</strong> See the Privacy Policy: Meridiem works on your devices, keeps no account and no analytics, and
+   sends nothing from Health anywhere. The optional connection to syncThesis.IO is described there.</li>
 <li><strong>Contact.</strong> support@syncthesis.io</li>
 </ol></article>
 </div></main>

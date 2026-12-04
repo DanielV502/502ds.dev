@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meridiem — นโยบายความเป็นส่วนตัว</title>
+<meta name="description" content="Meridiem — นโยบายความเป็นส่วนตัว — 502 Design Studio">
+
+<link rel="alternate" hreflang="en" href="https://502ds.dev/meridiem/privacy/"><link rel="alternate" hreflang="es" href="https://502ds.dev/meridiem/es/privacy/"><link rel="alternate" hreflang="th" href="https://502ds.dev/meridiem/th/privacy/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#F4FCFE;--card:#FFFFFF;--ink:#1A1A2E;--muted:#5F5F71;--faint:#71718A;--soft:#E1F6F8;--line:#D5ECEF;
+--accent:#12B5C2;--accent-ink:#0A7E8A;--blue:#286193;--turq:#3E9487;--sun:#F6A531;--glow:rgba(18,181,194,.28);
+--ground:radial-gradient(1000px 560px at 88% -6%,rgba(18,181,194,.10),transparent 62%),
+radial-gradient(800px 500px at 8% 4%,rgba(246,165,49,.09),transparent 60%),
+radial-gradient(900px 600px at 50% 105%,rgba(40,97,147,.06),transparent 60%);
+--surface:var(--card);--lift:0 1px 2px rgba(26,26,46,.05),0 12px 28px -18px rgba(10,60,80,.28);
+--press:0 6px 16px -8px rgba(18,181,194,.55);color-scheme:light}
+body[data-ground="night"]{--bg:#0C3242;--card:#11313C;--ink:#DCEEF1;--muted:#8FB6BE;--faint:#799BA3;--soft:#1B4450;
+--line:#1F4A56;--accent:#5BD3DE;--accent-ink:#5BD3DE;--blue:#598BBA;--turq:#59B4A6;--glow:rgba(91,211,222,.25);
+--ground:radial-gradient(1100px 620px at 85% -8%,rgba(91,211,222,.16),transparent 62%),
+radial-gradient(900px 560px at -5% 38%,rgba(89,139,186,.20),transparent 60%),
+radial-gradient(800px 500px at 60% 100%,rgba(246,165,49,.07),transparent 60%),
+linear-gradient(180deg,#0E3747 0%,#0A2834 55%,#071E28 100%);
+--surface:linear-gradient(180deg,#15404D 0%,#0F2F3A 100%);
+--lift:0 1px 0 rgba(255,255,255,.06) inset,0 18px 40px -20px rgba(0,0,0,.65);
+--press:0 8px 22px -8px rgba(91,211,222,.55);color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);background-image:var(--ground);background-attachment:fixed;color:var(--ink);
+font:400 16px/1.65 "Rubik",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;transition:background .6s,color .6s;
+font-variant-numeric:tabular-nums}
+a{color:var(--accent-ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));
+padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 82%,transparent);
+backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:20px;padding-block:12px}
+.brand{font:600 18px "Rubik",system-ui,sans-serif;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--sun);box-shadow:0 0 12px var(--sun)}
+.bar nav{display:flex;gap:18px;margin-left:auto;font-size:15px}
+.bar nav a{color:var(--muted);text-decoration:none}
+.bar nav a:hover{color:var(--ink)}
+.ground{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface);box-shadow:var(--lift)}
+.ground button{font:500 13px "Rubik",system-ui,sans-serif;border:0;background:none;color:var(--muted);padding:5px 11px;
+border-radius:999px;cursor:pointer}
+.ground button[aria-pressed="true"]{background:var(--accent);color:var(--card);box-shadow:var(--press)}
+@media (max-width:640px){.bar nav{display:none}.ground{margin-left:auto}}
+main{padding-block:32px 56px}
+.doc{max-width:780px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:24px;
+box-shadow:var(--lift);padding:28px clamp(18px,4vw,40px)}
+h1,h2,h3{font-family:"Rubik",system-ui,sans-serif;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(30px,4.6vw,40px);line-height:1.12;margin:4px 0 12px;font-weight:600}
+h2{font-size:21px;margin:34px 0 8px;font-weight:600}
+h3{font-size:17px;margin:24px 0 6px;font-weight:600}
+p,li{color:var(--ink)}
+strong{font-weight:600}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+blockquote{margin:16px 0;padding:12px 16px;background:var(--soft);border-radius:14px}
+.draft{background:#FFF1C9;color:#5A4500;border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:16px}
+.lede{color:var(--muted);font-size:19px;max-width:34em;margin:0}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink);margin:0}
+.hero{display:grid;gap:14px;padding-block:24px 36px}
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.app{background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--lift);padding:24px;
+display:flex;flex-direction:column;gap:12px;min-width:0}
+.app.main{border:2px solid var(--accent);box-shadow:var(--lift),0 0 40px -14px var(--glow)}
+.app h2{margin:0}
+.app h2 a{color:var(--ink);text-decoration:none}
+.app img{width:120px;height:120px;object-fit:contain;align-self:flex-start}
+.app p{margin:0;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:auto}
+.go{display:inline-flex;align-self:flex-start;background:var(--accent);color:var(--card);text-decoration:none;font-weight:600;
+border-radius:12px;padding:9px 16px;box-shadow:var(--press)}
+@media (max-width:760px){.apps{grid-template-columns:1fr}}
+footer .wrap{padding-block:24px 40px;border-top:1px solid var(--line);color:var(--faint);font-size:14px;display:flex;
+flex-wrap:wrap;gap:10px 22px}
+footer a{color:var(--muted)}
+.langs{display:flex;gap:6px;justify-content:flex-end;margin:-6px 0 4px;font-size:14px}
+.langs a{color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.langs a[aria-current]{background:var(--accent);border-color:var(--accent);color:var(--card)}
+html[lang="th"] body{font-family:"Rubik","Noto Sans Thai",system-ui,sans-serif;line-height:1.8}
+html[lang="th"] h1,html[lang="th"] h2,html[lang="th"] h3{letter-spacing:0}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+<a class="brand" href="/"><i aria-hidden="true"></i>502 Design Studio</a>
+<nav aria-label="Site"><a href="/meridiem/">Meridiem</a><a href="/meridiem/th/support/">การสนับสนุน</a><a href="/meridiem/th/privacy/">ความเป็นส่วนตัว</a></nav>
+<div class="ground" role="group" aria-label="Page ground"><button id="g-day" type="button" aria-pressed="true">Day</button><button id="g-night" type="button" aria-pressed="false">Night</button></div>
+</div></header>
+<main><div class="wrap">
+<article class="doc"><nav class="langs" aria-label="Language"><a href="/meridiem/privacy/" hreflang="en" lang="en">EN</a><a href="/meridiem/es/privacy/" hreflang="es" lang="es">ES</a><a href="/meridiem/th/privacy/" hreflang="th" lang="th" aria-current="true">TH</a></nav><h1>Meridiem — นโยบายความเป็นส่วนตัว</h1>
+<p><strong>ปรับปรุงล่าสุด:</strong> 25 พฤศจิกายน 2026<br />
+<strong>แอป:</strong> Meridiem สำหรับ iPhone และ Apple Watch<br />
+<strong>ผู้พัฒนา:</strong> Jose Daniel Valenzuela Morales · กัวเตมาลา · ติดต่อ: privacy@syncthesis.io</p>
+<p><em>เอกสารนี้เป็นฉบับแปลของนโยบายภาษาอังกฤษ หากมีความแตกต่างกัน ให้ถือฉบับภาษาอังกฤษเป็นหลัก</em></p>
+<h2>สรุปสั้นๆ</h2>
+<p>Meridiem ทำงานบน iPhone และ Apple Watch ของคุณ <strong>ไม่มีบัญชี Meridiem และไม่มีการวิเคราะห์การใช้งาน</strong>
+สิ่งที่คุณบันทึก และสิ่งที่ Meridiem อ่านจากแอปสุขภาพ จะอยู่บนอุปกรณ์ของคุณ</p>
+<p>มีข้อยกเว้นหนึ่งข้อ และคุณเป็นผู้เลือก หากการบำบัดการหายใจของคุณติดตามอยู่บน <strong>syncThesis.IO</strong> คุณสามารถเชื่อมต่อ
+Meridiem กับบริการนั้นได้ ก่อนเชื่อมต่อ ไม่มีข้อมูลใดถูกส่งไปที่ใด เมื่อเชื่อมต่อแล้ว Meridiem จะอ่านคืนการบำบัดของคุณจาก
+syncThesis.IO เพื่อแสดงข้างการนอนของคุณ และอัปโหลดไฟล์จากเครื่องบำบัดของคุณขึ้นไปเฉพาะเมื่อคุณอนุญาตและเลือกไฟล์เอง
+Meridiem ไม่ส่งสิ่งที่อ่านจากแอปสุขภาพ คุณยกเลิกการเชื่อมต่อได้ทุกเมื่อ</p>
+<h2>สิ่งที่ Meridiem อ่านจากแอปสุขภาพ</h2>
+<p>เฉพาะเมื่อได้รับอนุญาตจากคุณ ซึ่งคุณให้และเปลี่ยนแปลงได้ทุกเมื่อในแอปสุขภาพ Meridiem อ่าน</p>
+<ul>
+<li><strong>การนอน:</strong> ระยะการนอน เวลาที่หลับ และเวลาที่อยู่บนเตียง</li>
+<li><strong>หัวใจ:</strong> อัตราการเต้นของหัวใจ อัตราการเต้นของหัวใจขณะพัก ความแปรปรวนของอัตราการเต้นของหัวใจ
+  ชุดการเต้นของหัวใจที่นาฬิกาบันทึก และ ECG ที่คุณวัดบนนาฬิกา</li>
+<li><strong>สัญญาณช่วงกลางคืน:</strong> อัตราการหายใจ ออกซิเจนในเลือด และอุณหภูมิข้อมือขณะหลับ</li>
+<li><strong>การเคลื่อนไหว:</strong> จำนวนก้าว จำนวนชั้นที่ขึ้น นาทีการออกกำลังกาย ชั่วโมงการยืน และ <strong>การออกกำลังกาย</strong> ของคุณ
+  เพื่อบอกว่าคืนถัดไปคุณอาจกำลังฟื้นตัวจากอะไร</li>
+<li><strong>นาทีการเจริญสติ</strong> และ <strong>วันเกิด</strong> ของคุณ ซึ่งใช้เพียงเพื่อเลือกช่วงระยะเวลาการนอนที่เหมาะกับวัยของคุณ</li>
+</ul>
+<p>Meridiem <strong>ไม่เขียนข้อมูลใดลงในแอปสุขภาพ เว้นแต่คุณเปิดใช้</strong> สิ่งเดียวที่เขียนได้คือคาเฟอีนและแอลกอฮอล์ที่คุณนับไว้ในบันทึกการนอน
+โดยบันทึกเป็นค่าประมาณ และเฉพาะหลังจากที่คุณเปิด <em>คาเฟอีนและแอลกอฮอล์ไปยังแอปสุขภาพ</em> ใน คุณ
+จากนั้นแอปใดก็ตามที่คุณอนุญาตให้อ่านแอปสุขภาพจะเห็นข้อมูลนี้ เมื่อเปิดใช้ Meridiem จะอ่านคาเฟอีนและแอลกอฮอล์ที่แอปอื่นบันทึกไว้ด้วย
+เพื่อไม่ให้นับซ้ำ เมื่อคุณฝึกหายใจกับนาฬิกา นาฬิกาจะเริ่มการออกกำลังกายแบบกายและใจช่วงสั้นๆ เพื่อวัดหัวใจระหว่างการฝึก
+และการออกกำลังกายนั้นจะถูกยกเลิกเมื่อจบการฝึก</p>
+<p>ข้อมูลจากแอปสุขภาพไม่เคยถูกใช้เพื่อการโฆษณา ไม่เคยถูกขาย และไม่เคยถูกแบ่งปัน</p>
+<h2>สิ่งที่ Meridiem เก็บไว้บนอุปกรณ์ของคุณ</h2>
+<ul>
+<li><strong>แผนการนอน</strong> ของคุณ (เวลาที่ต้องตื่น ระยะเวลาที่อยากนอน) <strong>เมือง</strong> ที่คุณเลือก และการตั้งค่าของคุณ</li>
+<li>สิ่งที่คุณ <strong>บันทึกเกี่ยวกับคืนต่างๆ</strong> เช่น เวลาที่เข้านอน ความรู้สึกในตอนเช้า และป้ายกำกับอย่าง «เสียงดัง»</li>
+<li><strong>การฝึกหายใจ</strong> ของคุณ และค่าหัวใจที่วัดได้ในช่วงเวลาดังกล่าว</li>
+<li><strong>ข้อมูลจาก CamCap:</strong> เมื่อใช้ CamCap กล้องจะอ่านความสว่างของปลายนิ้วเพื่อจับจังหวะการเต้นของหัวใจแต่ละครั้ง
+  เก็บไว้เพียงชุดค่าความสว่างนั้น <strong>ไม่มีการบันทึกภาพถ่ายหรือวิดีโอ</strong></li>
+<li>การตั้งค่า <strong>Alar-ME</strong> และบันทึกสั้นๆ ของการปลุกแต่ละครั้ง (ดังเมื่อใดและหยุดอย่างไร)</li>
+<li><strong>บันทึกการวินิจฉัยปัญหา</strong> ว่าแอปทำอะไรเมื่อใด (การปลุก การเชื่อมต่อกับนาฬิกา ข้อผิดพลาด) ไม่มีข้อมูลสุขภาพ บันทึก หรือป้ายกำกับ
+  และอยู่บน iPhone ของคุณ เว้นแต่ <strong>คุณ</strong> เป็นผู้ส่งเองจาก คุณ › <em>ส่งข้อมูลวินิจฉัยปัญหา</em> ไปยังที่ที่คุณเลือก</li>
+</ul>
+<p>ทั้งหมดนี้อยู่ในพื้นที่จัดเก็บของ Meridiem บน iPhone และ Apple Watch ของคุณ และในข้อมูลสำรองที่คุณบันทึกเอง หากคุณเลือก
+(คุณ › ข้อมูลของคุณ › <em>บันทึกข้อมูลสำรอง</em>) ซึ่งเป็นไฟล์ที่คุณเก็บไว้ในที่ที่คุณเลือก ไม่ได้เข้ารหัส ไม่มีข้อมูลจากแอปสุขภาพ
+และไม่มีการเชื่อมต่อกับ syncThesis.IO iPhone และนาฬิกาส่งข้อมูลนี้ให้กันโดยตรง
+และรวมอยู่ในข้อมูลสำรองของอุปกรณ์ หากคุณสำรองข้อมูลไว้ ตามการตั้งค่าการสำรองข้อมูลของคุณเอง</p>
+<h2>syncThesis.IO หากคุณเชื่อมต่อ</h2>
+<p><strong>คืออะไร</strong> syncThesis.IO เป็นบริการแยกต่างหาก ซึ่งสร้างโดย Jose Daniel Valenzuela Morales เช่นกัน
+เก็บข้อมูลจากเครื่องบำบัดการหายใจ (PAP) ได้แก่ เวลาที่ใช้เครื่อง ความดัน การรั่ว และเหตุการณ์การหายใจที่เครื่องบันทึกไว้
+สำหรับคุณ และสำหรับบุคลากรทางการแพทย์ที่ติดตามการบำบัดของคุณหากคุณเลือก บริการนี้มีบัญชีและนโยบายความเป็นส่วนตัวของตัวเอง:
+<a href="https://502ds.dev/syncthesis/privacy">https://502ds.dev/syncthesis/privacy</a> <strong>Partner Connect</strong> คือวิธีที่ syncThesis.IO ให้แอปที่คุณเลือกเห็นข้อมูลบางส่วนของคุณ
+โดยได้รับความยินยอมจากคุณ</p>
+<p><strong>มีไว้เพื่ออะไร</strong> คืนการบำบัดของคุณข้างคืนที่ Meridiem วัดได้ ว่าเครื่องทำงานตลอดการนอนหรือไม่และนานเท่าใด
+พร้อมตัวเลขของคืนนั้นจากเครื่องที่ดูได้ด้วยการแตะครั้งเดียว</p>
+<p><strong>วิธีใช้งาน</strong></p>
+<ol>
+<li>ใน Meridiem เปิด <strong>คุณ › การเชื่อมต่อ › Partner Connect</strong> แล้วแตะ <strong>เชื่อมต่อ</strong></li>
+<li>หน้าลงชื่อเข้าใช้ของ syncThesis.IO จะเปิดในหน้าต่างลงชื่อเข้าใช้ที่ปลอดภัยของ Apple <strong>Meridiem ไม่เคยเห็นรหัสผ่านของคุณ</strong></li>
+<li>syncThesis.IO แสดงสิ่งที่ Meridiem ขออ่าน แล้วคุณเป็นผู้อนุญาต หรือไม่อนุญาต</li>
+<li>เมื่อกลับมาที่ Meridiem คืนการบำบัดของคุณจะแสดงใต้แต่ละคืนใน การนอน</li>
+</ol>
+<p><strong>สิ่งที่ Meridiem อ่าน</strong> การบำบัดแต่ละครั้งของคุณ (เวลาเริ่มและสิ้นสุด ชั่วโมงที่ใช้ ดัชนีเหตุการณ์ ความดัน การรั่ว อัตราการหายใจ)
+สรุปของการบำบัด ยี่ห้อ รุ่น และโหมดของเครื่อง ข้อสังเกตเชิงแนะนำของ syncThesis.IO และสถานะว่าความยินยอมของคุณยังมีผลอยู่หรือไม่
+syncThesis.IO ระบุตัวคุณต่อ Meridiem ด้วยนามแฝงที่สร้างขึ้นสำหรับ Meridiem เท่านั้น ไม่ใช่ด้วยข้อมูลประจำตัวของคุณในระบบของตน</p>
+<p><strong>สิ่งที่ส่งออกไป และสิ่งที่อยู่ที่เดิม</strong></p>
+<ul>
+<li>จาก Meridiem ไปยัง syncThesis.IO: คำขออ่านข้อมูลเหล่านั้น สิทธิ์การเข้าถึงที่คุณอนุญาต และรุ่นกับเวอร์ชันระบบของอุปกรณ์
+  (เช่น «iPhone (iPhone14,5) · iOS 27.2») เพื่อให้คุณแยกอุปกรณ์ที่เชื่อมต่อไว้และเพิกถอนเครื่องใดเครื่องหนึ่งได้ใน <em>บัญชีของฉัน</em>
+  ของ syncThesis.IO <strong>ไม่มีการส่งสิ่งที่ Meridiem อ่านจากแอปสุขภาพ หรือสิ่งที่คุณบันทึกใน Meridiem</strong></li>
+<li>บน iPhone ของคุณ: สิทธิ์การเข้าถึงอยู่ในพวงกุญแจของ iPhone บนอุปกรณ์นี้เท่านั้น ไม่อยู่ใน iCloud
+  หรือในข้อมูลสำรองที่กู้คืนบนเครื่องอื่น และคืนการบำบัดที่อ่านมาอยู่ในไฟล์เข้ารหัสที่เปิดได้เฉพาะบน iPhone เครื่องนี้
+  เพื่อให้ การนอน แสดงได้แม้ออฟไลน์</li>
+<li>บน syncThesis.IO: การอ่านแต่ละครั้งถูกบันทึกในบันทึกการตรวจสอบ ตามที่นโยบายของ syncThesis.IO อธิบายไว้</li>
+</ul>
+<p><strong>การยกเลิกการเชื่อมต่อ</strong> <strong>คุณ › การเชื่อมต่อ › ยกเลิกการเชื่อมต่อ</strong> เพิกถอนสิทธิ์การเข้าถึงของ Meridiem บน syncThesis.IO
+และลบสิทธิ์การเข้าถึงกับคืนการบำบัดที่เก็บไว้ออกจาก iPhone ของคุณ ส่วนความยินยอมนั้นเก็บและเพิกถอนได้ใน syncThesis.IO
+ซึ่งคุณดูแอปทั้งหมดที่เคยเชื่อมต่อไว้ได้ด้วย</p>
+<p><strong>การอัปโหลดไปยัง syncThesis.IO</strong> เมื่อเชื่อมต่อแล้ว Meridiem ยัง <strong>ส่ง</strong> ไฟล์ที่คุณเลือกไปยัง syncThesis.IO ได้
+ได้แก่ โฟลเดอร์ในการ์ด SD ของเครื่องบำบัด ซึ่งอ่านผ่านเครื่องอ่านการ์ดที่ต่อกับโทรศัพท์ ไม่มีสิ่งใดถูกอัปโหลดเอง
+คุณเลือกสิ่งที่จะส่ง Meridiem แสดงสิ่งที่ยังไม่มีบน syncThesis.IO และส่งเฉพาะสิ่งนั้น การอัปโหลดต้องใช้สิทธิ์แยกต่างหาก
+ซึ่งคุณอนุญาตในหน้าความยินยอมของ syncThesis.IO และเพิกถอนได้ที่นั่น สิ่งที่อัปโหลดจะเก็บไว้โดย syncThesis.IO
+ตามนโยบายของตน Meridiem ไม่เก็บสำเนาใดๆ นอกเหนือจากที่จำเป็นต่อการอัปโหลดที่ถูกขัดจังหวะให้เสร็จ</p>
+<h2>สิทธิ์อื่นๆ และเหตุผล</h2>
+<table>
+<thead>
+<tr>
+<th>สิทธิ์</th>
+<th>ใช้เพื่อ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>กล้อง (ไม่บังคับ)</td>
+<td>CamCap วัดชีพจรจากปลายนิ้วบนกล้อง ใช้เพียงความสว่าง ไม่มีการบันทึกภาพถ่ายหรือวิดีโอ</td>
+</tr>
+<tr>
+<td>การเคลื่อนไหวและฟิตเนส</td>
+<td>นับก้าวแรกของคุณ เพื่อให้การลุกขึ้นหยุด Alar-ME และรับรู้ว่าคุณลุกแล้วระหว่างการเลื่อนปลุก อ่านเฉพาะช่วงเวลาปลุก</td>
+</tr>
+<tr>
+<td>นาฬิกาปลุก</td>
+<td>นาฬิกาปลุกสำรองของระบบ ในกรณีที่มีสิ่งใดทำให้ Alar-ME หยุดทำงาน</td>
+</tr>
+<tr>
+<td>การแจ้งเตือน</td>
+<td>หาก Alar-ME ดังขณะคุณอยู่ในแอปอื่น แตะครั้งเดียวเพื่อเปิดปุ่มหยุด</td>
+</tr>
+<tr>
+<td>Apple Music (ไม่บังคับ)</td>
+<td>ตื่นด้วยเพลงหรือเพลย์ลิสต์ที่คุณเลือกจากคลังเพลง</td>
+</tr>
+</tbody>
+</table>
+<p>Meridiem <strong>ไม่เคยขอตำแหน่งของคุณ</strong> ในการวาดเส้นโค้งของวัน คุณระบุชื่อเมือง ระบบใช้เพียงเขตเวลาและตำแหน่งของเมืองบนแผนที่
+และข้อมูลนี้อยู่บนโทรศัพท์ของคุณ</p>
+<h2>การลบข้อมูลของคุณ</h2>
+<p><strong>คุณ › ข้อมูลของคุณ › ลบทุกอย่างที่ Meridiem เก็บไว้</strong> ลบสิ่งที่ Meridiem เก็บไว้บน iPhone ของคุณ และยกเลิกการเชื่อมต่อ
+syncThesis.IO หากเชื่อมต่ออยู่ เมื่อลบ Meridiem ออกจาก iPhone และ Apple Watch ทุกอย่างที่แอปเก็บไว้จะถูกลบไปด้วย
+หากติดตั้งใหม่ สิทธิ์การเข้าถึง syncThesis.IO ที่เหลือจากก่อนหน้าจะถูกยกเลิก และคุณเชื่อมต่อใหม่ได้หากต้องการ
+ข้อมูลในแอปสุขภาพยังคงอยู่ในแอปสุขภาพภายใต้การควบคุมของคุณ และข้อมูลใน syncThesis.IO ยังคงอยู่ที่นั่นภายใต้การควบคุมของคุณ</p>
+<h2>เด็ก</h2>
+<p>Meridiem ไม่ได้มุ่งเป้าไปที่เด็กอายุต่ำกว่า 13 ปี ตัว Meridiem เองไม่ได้รับข้อมูลจากผู้ใด ส่วน syncThesis.IO
+หากคุณเชื่อมต่อ จะเป็นไปตามนโยบายของตน</p>
+<h2>การเปลี่ยนแปลง</h2>
+<p>หากนโยบายนี้เปลี่ยนแปลง ฉบับใหม่จะเผยแพร่ที่นี่พร้อมวันที่ใหม่ ก่อนแอปเวอร์ชันที่ต้องใช้นโยบายนั้น</p>
+<h2>ติดต่อ</h2>
+<p>privacy@syncthesis.io</p></article>
+</div></main>
+<footer><div class="wrap"><span>© 2025–2026 502 Design Studio</span><span>info@502ds.dev</span></div></footer>
+<script>
+(() => {
+  const set = (g) => {
+    document.body.dataset.ground = g;
+    document.getElementById("g-day").setAttribute("aria-pressed", String(g === "day"));
+    document.getElementById("g-night").setAttribute("aria-pressed", String(g === "night"));
+    try { localStorage.setItem("meridiem.ground", g); } catch (e) {}
+  };
+  document.getElementById("g-day").addEventListener("click", () => set("day"));
+  document.getElementById("g-night").addEventListener("click", () => set("night"));
+  try { if (localStorage.getItem("meridiem.ground") === "night") set("night"); } catch (e) {}
+})();
+</script>
+</body>
+</html>

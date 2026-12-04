@@ -40,6 +40,32 @@ PAGES = {
     "syncthesis/terms": REPOS / "syncThesis/docs/legal/terms-of-use.md",
 }
 
+# **Meridiem's pages in Spanish and Thai** (`Meridiem` M-121 Inc 4). Each translation is its own store document beside
+# the English one (`privacy-policy.es.md`), published under the language's folder (`/meridiem/es/privacy/`); the
+# English stays at the paths the App Store already links to. A page links to its other languages.
+LANGS = {
+    "en": {"name": "EN", "support": "Support", "privacy": "Privacy"},
+    "es": {"name": "ES", "support": "Soporte", "privacy": "Privacidad"},
+    "th": {"name": "TH", "support": "การสนับสนุน", "privacy": "ความเป็นส่วนตัว"},
+}
+for _lang in ("es", "th"):
+    for _doc, _src in (("privacy", "privacy-policy"), ("support", "support"), ("terms", "terms-of-use")):
+        PAGES[f"meridiem/{_lang}/{_doc}"] = REPOS / f"Meridiem/docs/appstore/{_src}.{_lang}.md"
+
+
+def lang_of(path: str) -> str:
+    """The language of a page, from its folder: `meridiem/th/privacy` is Thai, the rest English."""
+    parts = path.split("/")
+    return parts[1] if len(parts) == 3 and parts[1] in LANGS else "en"
+
+
+def in_lang(path: str, lang: str) -> str | None:
+    """The same page in another language, if the site has it."""
+    parts = path.split("/")
+    app, doc = parts[0], parts[-1]
+    other = f"{app}/{doc}" if lang == "en" else f"{app}/{lang}/{doc}"
+    return other if other in PAGES else None
+
 # A bracketed field, and the label of the line in the publishing data that fills it.
 FIELDS = {
     "[legal name]": "Nombre legal del titular",
@@ -161,6 +187,11 @@ border-radius:12px;padding:9px 16px;box-shadow:var(--press)}
 footer .wrap{padding-block:24px 40px;border-top:1px solid var(--line);color:var(--faint);font-size:14px;display:flex;
 flex-wrap:wrap;gap:10px 22px}
 footer a{color:var(--muted)}
+.langs{display:flex;gap:6px;justify-content:flex-end;margin:-6px 0 4px;font-size:14px}
+.langs a{color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.langs a[aria-current]{background:var(--accent);border-color:var(--accent);color:var(--card)}
+html[lang="th"] body{font-family:"Rubik","Noto Sans Thai",system-ui,sans-serif;line-height:1.8}
+html[lang="th"] h1,html[lang="th"] h2,html[lang="th"] h3{letter-spacing:0}
 """
 
 # The Day/Night switch, the same as the landing page's.
@@ -181,30 +212,48 @@ GROUND_JS = """<script>
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">')
+# Rubik has no Thai. The app carries Noto Sans Thai inside its Rubik (`Meridiem` M-121 Inc 2); a Thai page names it
+# after Rubik, so its Thai is the app's Thai and not the browser's own.
+FONTS_TH = FONTS.replace("family=Rubik:wght@400;500;600", "family=Rubik:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600")
 
 
-def page(title: str, body: str, *, description: str, draft: bool, doc: bool = True) -> str:
+def page(title: str, body: str, *, description: str, draft: bool, doc: bool = True, path: str = "") -> str:
     """A page of the site. `doc` sets its body in one lit card of text (the legal and support pages); the home page
-    lays out its own."""
+    lays out its own. `path` places a page in its language: its `lang`, its menu, and links to its other languages."""
+    lang = lang_of(path)
+    words = LANGS[lang]
+    prefix = "" if lang == "en" else f"{lang}/"
     robots = '<meta name="robots" content="noindex">' if draft else ""
     banner = ('<p class="draft">Draft — not yet published. Fields in brackets are still to be filled.</p>'
               if draft else "")
-    inner = f'<article class="doc">{banner}{body}</article>' if doc else banner + body
+    others = {code: in_lang(path, code) for code in LANGS} if path else {}
+    others = {code: p for code, p in others.items() if p}
+    switch = ""
+    if len(others) > 1:
+        links = "".join(f'<a href="/{p}/" hreflang="{code}" lang="{code}"'
+                        + (' aria-current="true"' if code == lang else "") + f">{LANGS[code]['name']}</a>"
+                        for code, p in others.items())
+        switch = f'<nav class="langs" aria-label="Language">{links}</nav>'
+    alternates = "".join(f'<link rel="alternate" hreflang="{code}" href="https://{DOMAIN}/{p}/">'
+                         for code, p in others.items()) if len(others) > 1 else ""
+    inner = f'<article class="doc">{banner}{switch}{body}</article>' if doc else banner + body
+    fonts = FONTS_TH if lang == "th" else FONTS
     return f"""<!doctype html>
-<html lang="en">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(description)}">
 {robots}
-{FONTS}
+{alternates}
+{fonts}
 <style>{CSS}</style>
 </head>
 <body>
 <header class="bar"><div class="wrap">
 <a class="brand" href="/"><i aria-hidden="true"></i>502 Design Studio</a>
-<nav aria-label="Site"><a href="/meridiem/">Meridiem</a><a href="/meridiem/support/">Support</a><a href="/meridiem/privacy/">Privacy</a></nav>
+<nav aria-label="Site"><a href="/meridiem/">Meridiem</a><a href="/meridiem/{prefix}support/">{words["support"]}</a><a href="/meridiem/{prefix}privacy/">{words["privacy"]}</a></nav>
 <div class="ground" role="group" aria-label="Page ground"><button id="g-day" type="button" aria-pressed="true">Day</button><button id="g-night" type="button" aria-pressed="false">Night</button></div>
 </div></header>
 <main><div class="wrap">
@@ -301,7 +350,8 @@ def main() -> int:
         body = markdown.markdown(md, extensions=["tables"])
         title = re.search(r"^#\s+(.+)$", md, flags=re.M)
         name = title.group(1).strip() if title else path
-        write(path, page(name, body, description=f"{name} — 502 Design Studio", draft=draft and path in missing))
+        write(path, page(name, body, description=f"{name} — 502 Design Studio", draft=draft and path in missing,
+                         path=path))
     write("", page("502 Design Studio", HOME, description="Apps for the night and the morning.", draft=False, doc=False))
     write("meridiem", landing("meridiem"))
     shutil.copytree(LANDING / "img", OUT / "meridiem" / "img")
