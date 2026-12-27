@@ -444,10 +444,11 @@ footer p{flex-basis:100%}
             <li>Breathe, all four levels</li>
             <li>Sleep diary</li>
             <li>PAP therapy from syncThesis.IO</li>
+            <li>Your Wins! each morning</li>
           </ul>
         </article>
         <article class="plan plus">
-          <span class="badge">14 days free</span>
+          <span class="badge" id="plus-badge">14 days free</span>
           <h3>Advanced</h3>
           <p class="price" id="plus-price">$79.99<small> / year</small></p>
           <p class="note" id="plus-note">$6.67 a month, billed yearly.</p>
@@ -459,6 +460,7 @@ footer p{flex-basis:100%}
             <li>Sleep Health, month by month</li>
             <li>Recovery's 3·5·7 reading over your full range</li>
             <li>Reports for your doctor, any period</li>
+            <li>Your wins day by day, and your strengths</li>
           </ul>
         </article>
       </div>
@@ -520,10 +522,12 @@ footer p{flex-basis:100%}
   try { const g = localStorage.getItem("meridiem.ground"); if (g === "night") setGround("night"); } catch (e) {}
 
   // Monthly or yearly.
-  const plans = { month: ["$9.99", " / month", "Billed monthly. Cancel anytime."],
-                  year: ["$79.99", " / year", "$6.67 a month, billed yearly."] };
+  // Each plan's own free trial, as App Store Connect sets it: a week for monthly, two for yearly.
+  const plans = { month: ["$9.99", " / month", "Billed monthly. Cancel anytime.", "7 days free"],
+                  year: ["$79.99", " / year", "$6.67 a month, billed yearly.", "14 days free"] };
   const setPeriod = (p) => {
-    const [price, per, note] = plans[p];
+    const [price, per, note, trial] = plans[p];
+    document.getElementById("plus-badge").textContent = trial;
     document.getElementById("plus-price").innerHTML = price + "<small>" + per + "</small>";
     document.getElementById("plus-note").textContent = note;
     document.getElementById("p-month").setAttribute("aria-pressed", String(p === "month"));
